@@ -274,5 +274,8 @@ export const getCurrentUserTypeRoles = (config, currentUser) => {
  * @param {propTypes.currentUser} currentUser
  * @returns {boolean}
  */
-export const isAdminUser = currentUser =>
-  currentUser?.attributes?.profile?.metadata?.isAdmin === true;
+export const isAdminUser = currentUser => {
+  // Console's metadata editor may save the value as the text "true" rather than true
+  const isAdmin = currentUser?.attributes?.profile?.metadata?.isAdmin;
+  return isAdmin === true || isAdmin === 'true';
+};

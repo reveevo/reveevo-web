@@ -1289,7 +1289,7 @@
   "TransactionPage.ActivityFeed.default-purchase.completed": "{stateStatus, select, current {The listing was received. {reviewLink}} other {The listing was received.}}",
   "TransactionPage.ActivityFeed.default-purchase.delivered": "{deliveryMethod, select, shipping {The listing was shipped.} other {The listing was delivered.}}",
   "TransactionPage.ActivityFeed.default-purchase.disputed": "The order was disputed.",
-  "TransactionPage.ActivityFeed.default-purchase.purchased": "{actor, select, you {You confirmed the order.} other {{otherUsersName} confirmed the order.}}",
+  "TransactionPage.ActivityFeed.default-purchase.purchased": "{actor, select, you {You confirmed the order for {listingTitle}.} other {{otherUsersName} confirmed the order for {listingTitle}.}}",
   "TransactionPage.ActivityFeed.default-purchase.received": "The order was completed.",
   "TransactionPage.ActivityFeed.default-purchase.reviewed": "{actor, select, you {You left a review for {otherUsersName}.} other {{otherUsersName} left a review for you. {reviewLink}}}",
   "TransactionPage.ActivityFeed.default-purchase.reviewed-by-customer": "{actor, select, you {You left a review for {otherUsersName}.} other {{otherUsersName} left a review for you. {reviewLink}}}",
@@ -1653,7 +1653,7 @@
   "InboxPage.default-purchase.pending-confirmation.status": "{transactionRole, select, provider {Confirm order} other {Waiting for confirmation}}",
   "InboxPage.default-purchase.declined.status": "Not confirmed",
   "InboxPage.default-purchase.collected.status": "On its way",
-  "OrderBreakdown.iva": "IVA (16%)",
+  "OrderBreakdown.iva": "IVA",
   "HandoverSlot.timeWindow.morning": "Morning (8am - 12pm)",
   "HandoverSlot.timeWindow.afternoon": "Afternoon (12 - 6pm)",
   "HandoverSlot.timeWindow.evening": "Evening (6 - 8pm)",
@@ -1669,8 +1669,8 @@
   "HandoverInfo.providerShippingInfo": "Have the item ready on the collection day. You'll receive your payment 48 hours after the buyer receives it.",
   "HandoverInfo.enterPin": "Enter buyer's PIN",
   "ConfirmOrderModal.title": "Confirm the order",
-  "ConfirmOrderModal.description.pickup": "Confirm that the item is still available and choose the day the buyer can pick it up. The buyer's payment is captured when you confirm.",
-  "ConfirmOrderModal.description.shipping": "Confirm that the item is still available and choose the day Reveevo can collect it from you. The buyer's payment is captured when you confirm.",
+  "ConfirmOrderModal.description.pickup": "Confirm that the item is still available and choose the day the buyer can pick it up. You can see the buyer's preferred times in the order recap. If you're not available at the times they suggested, contact them through the message form to agree on another time that suits you both. The buyer's payment is captured when you confirm.",
+  "ConfirmOrderModal.description.shipping": "Confirm that the item is still available and choose the day Reveevo can collect it from you. You can see the buyer's preferred times in the order recap; if possible, choose a day that matches them. If you're not available, contact the buyer through the message form to agree on another day. The buyer's payment is captured when you confirm.",
   "ConfirmOrderModal.dateLabel.pickup": "Pick-up day",
   "ConfirmOrderModal.dateLabel.shipping": "Collection day",
   "ConfirmOrderModal.datePlaceholder": "Choose a day…",
@@ -1801,5 +1801,6 @@
   "PromoCodesPage.historyReasonDeclined": "declined by the seller",
   "CustomExtendedDataField.sellByInPast": "Choose a date from tomorrow onwards.",
   "SortBy.sellBySoonest": "Deadline: soonest first",
-  "SortBy.sellByLatest": "Deadline: latest first"
+  "SortBy.sellByLatest": "Deadline: latest first",
+  "EditListingDeliveryForm.pickupInfo": "If you prefer that no buyer comes to your residence to pick up an item, select only the Shipping option."
 }

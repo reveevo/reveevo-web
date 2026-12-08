@@ -1268,7 +1268,7 @@
   "TransactionPage.ActivityFeed.default-purchase.completed": "{stateStatus, select, current {L'annonce a été reçue. {reviewLink}} other {L'annonce a été reçue.}}",
   "TransactionPage.ActivityFeed.default-purchase.delivered": "{deliveryMethod, select, shipping {L'annonce a été expédiée.} other {L'annonce a été livrée.}}",
   "TransactionPage.ActivityFeed.default-purchase.disputed": "La commande a été contestée.",
-  "TransactionPage.ActivityFeed.default-purchase.purchased": "{actor, select, you {Vous avez confirmé la commande.} other {{otherUsersName} a confirmé la commande.}}",
+  "TransactionPage.ActivityFeed.default-purchase.purchased": "{actor, select, you {Vous avez confirmé la commande pour {listingTitle}.} other {{otherUsersName} a confirmé la commande pour {listingTitle}.}}",
   "TransactionPage.ActivityFeed.default-purchase.received": "La commande est terminée.",
   "TransactionPage.ActivityFeed.default-purchase.reviewed": "{actor, select, you {Vous avez laissé un avis sur {otherUsersName}.} other {{otherUsersName} a laissé un avis sur vous. {reviewLink}}}",
   "TransactionPage.ActivityFeed.default-purchase.reviewed-by-customer": "{actor, select, you {Vous avez laissé un avis sur {otherUsersName}.} other {{otherUsersName} a laissé un avis sur vous. {reviewLink}}}",
@@ -1649,7 +1649,7 @@
   "InboxPage.default-purchase.pending-confirmation.status": "{transactionRole, select, provider {Confirmer la commande} other {En attente de confirmation}}",
   "InboxPage.default-purchase.declined.status": "Non confirmée",
   "InboxPage.default-purchase.collected.status": "En route",
-  "OrderBreakdown.iva": "IVA (16 %)",
+  "OrderBreakdown.iva": "IVA",
   "HandoverSlot.timeWindow.morning": "Matin (8 h - 12 h)",
   "HandoverSlot.timeWindow.afternoon": "Après-midi (12 h - 18 h)",
   "HandoverSlot.timeWindow.evening": "Soir (18 h - 20 h)",
@@ -1665,8 +1665,8 @@
   "HandoverInfo.providerShippingInfo": "Préparez l'article pour le jour de collecte. Vous recevrez votre paiement 48 heures après que l'acheteur l'aura reçu.",
   "HandoverInfo.enterPin": "Saisir le PIN de l'acheteur",
   "ConfirmOrderModal.title": "Confirmer la commande",
-  "ConfirmOrderModal.description.pickup": "Confirmez que l'article est toujours disponible et choisissez le jour où l'acheteur peut le récupérer. Le paiement de l'acheteur est encaissé à la confirmation.",
-  "ConfirmOrderModal.description.shipping": "Confirmez que l'article est toujours disponible et choisissez le jour où Reveevo peut le récupérer. Le paiement de l'acheteur est encaissé à la confirmation.",
+  "ConfirmOrderModal.description.pickup": "Confirmez que l'article est toujours disponible et choisissez le jour où l'acheteur peut le récupérer. Les créneaux préférés de l'acheteur figurent dans le récapitulatif de la commande. Si vous n'êtes pas disponible aux créneaux proposés, contactez-le via le formulaire de message pour convenir d'un autre créneau qui vous convient à tous les deux. Le paiement de l'acheteur est encaissé à la confirmation.",
+  "ConfirmOrderModal.description.shipping": "Confirmez que l'article est toujours disponible et choisissez le jour où Reveevo peut le récupérer. Les créneaux préférés de l'acheteur figurent dans le récapitulatif de la commande ; si possible, choisissez un jour qui y correspond. Si vous n'êtes pas disponible, contactez l'acheteur via le formulaire de message pour convenir d'un autre jour. Le paiement de l'acheteur est encaissé à la confirmation.",
   "ConfirmOrderModal.dateLabel.pickup": "Jour de retrait",
   "ConfirmOrderModal.dateLabel.shipping": "Jour de collecte",
   "ConfirmOrderModal.datePlaceholder": "Choisissez un jour…",
@@ -1801,5 +1801,6 @@
   "ListingPage.screenreader.showMap": "Afficher la carte interactive",
   "CustomExtendedDataField.sellByInPast": "Choisissez une date à partir de demain.",
   "SortBy.sellBySoonest": "Date limite : la plus proche d'abord",
-  "SortBy.sellByLatest": "Date limite : la plus lointaine d'abord"
+  "SortBy.sellByLatest": "Date limite : la plus lointaine d'abord",
+  "EditListingDeliveryForm.pickupInfo": "Si vous préférez qu'aucun acheteur ne vienne chez vous récupérer un article, sélectionnez uniquement l'option de livraison."
 }

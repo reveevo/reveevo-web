@@ -100,6 +100,11 @@ export const EditListingDeliveryForm = props => (
         [css.disabled]: !shippingEnabled,
         [css.hidden]: !displayShipping,
       });
+      const pickupClasses = classNames({
+        [css.deliveryOption]: displayMultipleDelivery,
+        [css.disabled]: !pickupEnabled,
+        [css.hidden]: !displayPickup,
+      });
       const openDeliveryAddressModal = e => {
         e.preventDefault();
         onOpenDeliveryAddressModal();
@@ -126,6 +131,11 @@ export const EditListingDeliveryForm = props => (
             label={pickupLabel}
             value="pickup"
           />
+          <div className={pickupClasses}>
+            <p className={css.shippingInfo}>
+              <FormattedMessage id="EditListingDeliveryForm.pickupInfo" />
+            </p>
+          </div>
 
           <FieldCheckbox
             id={formId ? `${formId}.shipping` : 'shipping'}

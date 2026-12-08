@@ -1289,7 +1289,7 @@
   "TransactionPage.ActivityFeed.default-purchase.completed": "{stateStatus, select, current {Der Eintrag wurde empfangen. {reviewLink}} other {Der Eintrag wurde empfangen.}}",
   "TransactionPage.ActivityFeed.default-purchase.delivered": "{deliveryMethod, select, shipping {Der Eintrag wurde versendet.} other {Der Eintrag wurde geliefert.}}",
   "TransactionPage.ActivityFeed.default-purchase.disputed": "Die Bestellung wurde reklamiert.",
-  "TransactionPage.ActivityFeed.default-purchase.purchased": "{actor, select, you {Du hast die Bestellung bestätigt.} other {{otherUsersName} hat die Bestellung bestätigt.}}",
+  "TransactionPage.ActivityFeed.default-purchase.purchased": "{actor, select, you {Du hast die Bestellung für {listingTitle} bestätigt.} other {{otherUsersName} hat die Bestellung für {listingTitle} bestätigt.}}",
   "TransactionPage.ActivityFeed.default-purchase.received": "Die Bestellung wurde abgeschlossen.",
   "TransactionPage.ActivityFeed.default-purchase.reviewed": "{actor, select, you {Du hast eine Bewertung für {otherUsersName} abgegeben.} other {{otherUsersName} hat für dich eine Bewertung abgegeben. {reviewLink}}}",
   "TransactionPage.ActivityFeed.default-purchase.reviewed-by-customer": "{actor, select, you {Du hast eine Bewertung für {otherUsersName} abgegeben.} other {{otherUsersName} hat für dich eine Bewertung abgegeben. {reviewLink}}}",
@@ -1653,7 +1653,7 @@
   "InboxPage.default-purchase.pending-confirmation.status": "{transactionRole, select, provider {Bestellung bestätigen} other {Wartet auf Bestätigung}}",
   "InboxPage.default-purchase.declined.status": "Nicht bestätigt",
   "InboxPage.default-purchase.collected.status": "Unterwegs",
-  "OrderBreakdown.iva": "IVA (16 %)",
+  "OrderBreakdown.iva": "IVA",
   "HandoverSlot.timeWindow.morning": "Vormittag (8 - 12 Uhr)",
   "HandoverSlot.timeWindow.afternoon": "Nachmittag (12 - 18 Uhr)",
   "HandoverSlot.timeWindow.evening": "Abend (18 - 20 Uhr)",
@@ -1669,8 +1669,8 @@
   "HandoverInfo.providerShippingInfo": "Halte den Artikel am Abholtag bereit. Du erhältst deine Zahlung 48 Stunden, nachdem der Käufer ihn erhalten hat.",
   "HandoverInfo.enterPin": "PIN des Käufers eingeben",
   "ConfirmOrderModal.title": "Bestellung bestätigen",
-  "ConfirmOrderModal.description.pickup": "Bestätige, dass der Artikel noch verfügbar ist, und wähle den Tag, an dem der Käufer ihn abholen kann. Die Zahlung des Käufers wird bei der Bestätigung eingezogen.",
-  "ConfirmOrderModal.description.shipping": "Bestätige, dass der Artikel noch verfügbar ist, und wähle den Tag, an dem Reveevo ihn bei dir abholen kann. Die Zahlung des Käufers wird bei der Bestätigung eingezogen.",
+  "ConfirmOrderModal.description.pickup": "Bestätige, dass der Artikel noch verfügbar ist, und wähle den Tag, an dem der Käufer ihn abholen kann. Die bevorzugten Zeiten des Käufers findest du in der Bestellübersicht. Wenn du zu diesen Zeiten nicht verfügbar bist, kontaktiere ihn über das Nachrichtenformular, um eine andere Zeit zu vereinbaren, die für euch beide passt. Die Zahlung des Käufers wird bei der Bestätigung eingezogen.",
+  "ConfirmOrderModal.description.shipping": "Bestätige, dass der Artikel noch verfügbar ist, und wähle den Tag, an dem Reveevo ihn bei dir abholen kann. Die bevorzugten Zeiten des Käufers findest du in der Bestellübersicht; wähle nach Möglichkeit einen passenden Tag. Wenn du nicht verfügbar bist, kontaktiere den Käufer über das Nachrichtenformular, um einen anderen Tag zu vereinbaren. Die Zahlung des Käufers wird bei der Bestätigung eingezogen.",
   "ConfirmOrderModal.dateLabel.pickup": "Abholtag",
   "ConfirmOrderModal.dateLabel.shipping": "Abholtag (Reveevo)",
   "ConfirmOrderModal.datePlaceholder": "Wähle einen Tag…",
@@ -1801,5 +1801,6 @@
   "PromoCodesPage.historyReasonDeclined": "vom Verkäufer abgelehnt",
   "CustomExtendedDataField.sellByInPast": "Wähle ein Datum ab morgen.",
   "SortBy.sellBySoonest": "Frist: früheste zuerst",
-  "SortBy.sellByLatest": "Frist: späteste zuerst"
+  "SortBy.sellByLatest": "Frist: späteste zuerst",
+  "EditListingDeliveryForm.pickupInfo": "Wenn du nicht möchtest, dass Käufer zu dir nach Hause kommen, um einen Artikel abzuholen, wähle nur die Versandoption."
 }

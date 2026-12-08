@@ -35,9 +35,12 @@ const assertEmailVerified = async sdk => {
   }
 };
 
+// Console's metadata editor may save the value as the text "true" rather than true
+const isAdminValue = value => value === true || value === 'true';
+
 /**
  * Throws a 403 error (statusText: 'not-admin') unless the current user is one of Reveevo's
- * admins: profile.metadata.isAdmin is true. Metadata can only be set by the operator (Console or
+ * admins: profile.metadata.isAdmin is true (or the text "true"). Metadata can only be set by the operator (Console or
  * Integration API), so users can't make themselves admins.
  *
  * @param {Object} sdk Marketplace API SDK of the current user
@@ -46,7 +49,7 @@ const assertEmailVerified = async sdk => {
 const assertAdmin = async sdk => {
   const response = await sdk.currentUser.show();
   const user = response?.data?.data;
-  if (user?.attributes?.profile?.metadata?.isAdmin !== true) {
+  if (!isAdminValue(user?.attributes?.profile?.metadata?.isAdmin)) {
     const error = new Error('not-admin');
     error.status = 403;
     error.statusText = 'not-admin';

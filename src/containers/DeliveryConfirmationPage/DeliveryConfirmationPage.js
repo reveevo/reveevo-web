@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { FormattedMessage, useIntl } from '../../util/reactIntl';
+import { FormattedMessage, IntlProvider, useIntl } from '../../util/reactIntl';
 import { confirmHandover } from '../../util/api';
 import { storableError } from '../../util/errors';
 
@@ -11,6 +11,9 @@ import { H3, HandoverPinForm, LayoutSingleColumn, Page } from '../../components'
 
 import TopbarContainer from '../TopbarContainer/TopbarContainer';
 import FooterContainer from '../FooterContainer/FooterContainer';
+
+// Reveevo's couriers speak Spanish: this page is always in Spanish, whatever the site's language
+import messagesEs from '../../translations/es.json';
 
 import css from './DeliveryConfirmationPage.module.css';
 
@@ -25,7 +28,7 @@ import css from './DeliveryConfirmationPage.module.css';
  * @param {string} props.params.id - The transaction id
  * @returns {JSX.Element}
  */
-const DeliveryConfirmationPage = props => {
+const DeliveryConfirmationContent = props => {
   const intl = useIntl();
   const [state, setState] = useState({ inProgress: false, error: null, confirmed: false });
   const scrollingDisabled = useSelector(isScrollingDisabled);
@@ -70,5 +73,11 @@ const DeliveryConfirmationPage = props => {
     </Page>
   );
 };
+
+const DeliveryConfirmationPage = props => (
+  <IntlProvider locale="es" messages={messagesEs} textComponent="span">
+    <DeliveryConfirmationContent {...props} />
+  </IntlProvider>
+);
 
 export default DeliveryConfirmationPage;
