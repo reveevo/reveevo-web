@@ -1,7 +1,7 @@
 const { getVehicleForListing } = require('./vehicles');
 const { VEHICLES } = require('./rates');
 
-// Subcategory ids in the hosted listing-categories config (Console), 11 Nov 2026
+// Subcategory ids in the hosted listing-categories config (Console), 16 Dec 2026
 const CONSOLE_SUBCATEGORY_IDS = [
   'Armchair',
   'Art',
@@ -10,6 +10,8 @@ const CONSOLE_SUBCATEGORY_IDS = [
   'DYI-tools',
   'Entryway',
   'Hammock',
+  'Lighting',
+  'Lock',
   'Outdoor-planters',
   'Serving',
   'Sport',
@@ -31,11 +33,14 @@ const CONSOLE_SUBCATEGORY_IDS = [
   'cabinet-dining',
   'camping',
   'candles',
+  'car-seat',
   'carpet',
   'chair-dining',
   'chair-office',
   'closet',
   'coffee-table',
+  'complete-bed',
+  'console-table',
   'cookware',
   'couch',
   'crib',
@@ -43,27 +48,32 @@ const CONSOLE_SUBCATEGORY_IDS = [
   'cutlery',
   'decor-other',
   'desk',
+  'desk-and-chair',
   'desk-kids',
   'dining-table',
+  'dining-table-chairs',
   'dresser',
   'frames',
   'glasses',
   'hangers',
   'high-chair-baby',
   'laundry',
-  'lighting-flooe',
-  'lighting-table',
+  'luggage',
   'mattress',
   'mirro',
   'music-equipment',
   'nursing-chair',
+  'office-accessories',
   'office-supplies',
   'organizer',
   'outdoor-dining',
   'outdoor-loung',
+  'outdoor-seating',
   'parasol',
   'pillows',
+  'plant-artificial',
   'playroom',
+  'puff',
   'side-table-living',
   'storage-cabinets',
   'storage-kitchen',
@@ -75,6 +85,7 @@ const CONSOLE_SUBCATEGORY_IDS = [
   'trashbin-kitch',
   'utensils-kitchen',
   'vases',
+  'wall-shelf',
   'workout',
 ];
 
@@ -103,6 +114,30 @@ describe('category → vehicle mapping', () => {
     expect(vehicleFor({ categoryLevel2: 'lighting-flooe' })).toBe(VEHICLES.UV);
     expect(vehicleFor({ categoryLevel2: 'mirro' })).toBe(VEHICLES.SUV);
     expect(vehicleFor({ categoryLevel2: 'workout' })).toBe(VEHICLES.HATCHBACK);
+  });
+
+  it('maps the subcategories added in December 2026', () => {
+    expect(vehicleFor({ categoryLevel2: 'complete-bed', bed_size: 'queen' })).toBe(VEHICLES.VAN);
+    expect(vehicleFor({ categoryLevel2: 'complete-bed', bed_size: 'King' })).toBe(VEHICLES.TRUCK);
+    expect(vehicleFor({ categoryLevel2: 'console-table' })).toBe(VEHICLES.UV);
+    expect(vehicleFor({ categoryLevel2: 'puff' })).toBe(VEHICLES.SUV);
+    expect(vehicleFor({ categoryLevel2: 'car-seat' })).toBe(VEHICLES.SUV);
+    expect(vehicleFor({ categoryLevel2: 'desk-and-chair' })).toBe(VEHICLES.UV);
+    expect(vehicleFor({ categoryLevel2: 'office-accessories' })).toBe(VEHICLES.HATCHBACK);
+    expect(vehicleFor({ categoryLevel2: 'outdoor-seating' })).toBe(VEHICLES.VAN);
+    expect(vehicleFor({ categoryLevel2: 'Lock' })).toBe(VEHICLES.MOTORCYCLE);
+    expect(vehicleFor({ categoryLevel2: 'wall-shelf' })).toBe(VEHICLES.SUV);
+    expect(vehicleFor({ categoryLevel2: 'plant-artificial' })).toBe(VEHICLES.SUV);
+    expect(vehicleFor({ categoryLevel2: 'luggage' })).toBe(VEHICLES.SEDAN);
+    expect(vehicleFor({ categoryLevel2: 'Lighting', lighting_type: 'table-lamp' })).toBe(
+      VEHICLES.SEDAN
+    );
+    expect(vehicleFor({ categoryLevel2: 'Lighting', lighting_type: 'floor-light' })).toBe(
+      VEHICLES.UV
+    );
+    expect(
+      vehicleFor({ categoryLevel2: 'dining-table-chairs', table_size: 'medium-4-people' })
+    ).toBe(VEHICLES.VAN);
   });
 
   it('uses the biggest vehicle when the variant is missing', () => {
