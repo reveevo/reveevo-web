@@ -2,6 +2,25 @@ const { VEHICLES } = require('./rates');
 
 const { MOTORCYCLE, HATCHBACK, SEDAN, SUV, PICKUP, UV, VAN, TRUCK } = VEHICLES;
 
+// Beds and mattresses go by size
+const BED_SIZES = {
+  field: 'bed_size',
+  options: { matrimonial: VAN, queen: VAN, single: VAN, King: TRUCK },
+  fallback: TRUCK,
+};
+
+// Tables go by the number of people
+const TABLE_SIZES = {
+  field: 'table_size',
+  options: {
+    'small-2-people': PICKUP,
+    'medium-4-people': VAN,
+    'large-6-people': VAN,
+    'large-8-people': TRUCK,
+  },
+  fallback: TRUCK,
+};
+
 // Carpets go by size (shared by the current and the old subcategory id)
 const CARPETS = {
   field: 'carpet_size',
@@ -11,7 +30,7 @@ const CARPETS = {
 
 /**
  * Category → vehicle mapping.
- * Source: "Category mapping" spreadsheet (revised 11 Nov 2026), sheet "Category Mapping".
+ * Source: "Updated shipping table" spreadsheet (15 Dec 2026), sheet "Category mapping".
  *
  * Keyed by the subcategory id (listing's publicData.categoryLevel2) from the hosted
  * listing-categories config. Some subcategories depend on a listing field (the "variant"):
@@ -20,26 +39,20 @@ const CARPETS = {
  */
 const SUBCATEGORY_VEHICLES = {
   // Bedroom
-  bed: {
-    field: 'bed_size',
-    options: { matrimonial: VAN, queen: VAN, single: VAN, King: TRUCK },
-    fallback: TRUCK,
-  },
+  bed: BED_SIZES,
+  'complete-bed': BED_SIZES,
   Bench: UV,
   bedside: { field: 'number', options: { one: HATCHBACK, two: SUV }, fallback: SUV },
   closet: UV,
   dresser: UV,
-  mattress: {
-    field: 'bed_size',
-    options: { matrimonial: VAN, queen: VAN, single: VAN, King: TRUCK },
-    fallback: TRUCK,
-  },
+  mattress: BED_SIZES,
   Vanity: UV,
 
   // Living room
   Armchair: UV,
   Bookshelf: VAN,
   'coffee-table': UV,
+  'console-table': UV,
   couch: {
     field: 'couch_type',
     options: {
@@ -51,6 +64,7 @@ const SUBCATEGORY_VEHICLES = {
     },
     fallback: TRUCK,
   },
+  puff: SUV,
   'side-table-living': HATCHBACK,
   'TV-console': UV,
 
@@ -63,16 +77,9 @@ const SUBCATEGORY_VEHICLES = {
     options: { one: HATCHBACK, two: SUV, four: PICKUP, six: PICKUP, eight: PICKUP },
     fallback: PICKUP,
   },
-  'dining-table': {
-    field: 'table_size',
-    options: {
-      'small-2-people': PICKUP,
-      'medium-4-people': VAN,
-      'large-6-people': VAN,
-      'large-8-people': TRUCK,
-    },
-    fallback: TRUCK,
-  },
+  'dining-table': TABLE_SIZES,
+  // Not in the spreadsheet: same as Dining Table
+  'dining-table-chairs': TABLE_SIZES,
 
   // Kitchen
   cookware: HATCHBACK,
@@ -87,6 +94,7 @@ const SUBCATEGORY_VEHICLES = {
   // Baby & Kids
   bassinet: SUV,
   'bed-kids': VAN,
+  'car-seat': SUV,
   crib: UV,
   'desk-kids': SUV,
   'high-chair-baby': SUV,
@@ -105,20 +113,14 @@ const SUBCATEGORY_VEHICLES = {
   // Office
   desk: UV,
   'chair-office': SUV,
+  'desk-and-chair': UV,
+  'office-accessories': HATCHBACK,
   'office-supplies': HATCHBACK,
 
   // Outdoor
   'outdoor-loung': TRUCK,
-  'outdoor-dining': {
-    field: 'table_size',
-    options: {
-      'small-2-people': PICKUP,
-      'medium-4-people': VAN,
-      'large-6-people': VAN,
-      'large-8-people': TRUCK,
-    },
-    fallback: TRUCK,
-  },
+  'outdoor-dining': TABLE_SIZES,
+  'outdoor-seating': VAN,
   Hammock: PICKUP,
   'sun-lounger': VAN,
   parasol: PICKUP,
@@ -127,9 +129,11 @@ const SUBCATEGORY_VEHICLES = {
   // Storage
   Entryway: PICKUP,
   hangers: HATCHBACK,
+  Lock: MOTORCYCLE,
   'boxes-storage': HATCHBACK,
   'storage-cabinets': UV,
   organizer: SUV,
+  'wall-shelf': SUV,
 
   // Textiles
   blanket: MOTORCYCLE,
@@ -141,11 +145,18 @@ const SUBCATEGORY_VEHICLES = {
 
   // Decor
   Art: SUV,
+  'plant-artificial': SUV,
   candles: MOTORCYCLE,
   books: HATCHBACK,
+  // Lamps go by type
+  Lighting: {
+    field: 'lighting_type',
+    options: { 'table-lamp': SEDAN, 'floor-light': UV },
+    fallback: UV,
+  },
+  // Old subcategory ids of lamps, kept for listings created before the change in Console
   'lighting-table': SEDAN,
   'lighting-flooe': UV,
-  // Old subcategory for all lamps (before table and floor lamps were split in Console)
   lighting: UV,
   mirro: SUV,
   'decor-other': HATCHBACK,
@@ -155,6 +166,7 @@ const SUBCATEGORY_VEHICLES = {
 
   // Hobbies
   'DYI-tools': HATCHBACK,
+  luggage: SEDAN,
   'music-equipment': SUV,
   camping: SUV,
   Sport: SUV,
@@ -171,7 +183,7 @@ const DEFAULT_VEHICLE = VAN;
  * @returns {{ vehicle: string, isDefault: boolean }}
  */
 const getVehicleForListing = publicData => {
-  const mapping = SUBCATEGORY_VEHICLES[(publicData?.categoryLevel2)];
+  const mapping = SUBCATEGORY_VEHICLES[publicData?.categoryLevel2];
   if (!mapping) {
     return { vehicle: DEFAULT_VEHICLE, isDefault: true };
   }
